@@ -2,6 +2,8 @@
 
 A minimalist tide web app: the tide right now and for the rest of the day, at the visitor's location or in a city they type.
 
+Live at https://gregoriomelo.github.io/mares/. Every push to `main` is tested and deployed.
+
 It is a static site with no build step and no server. Any static host works, but the browser only shares the visitor's location over HTTPS (or on localhost).
 
 - `npm start` serves it locally.
