@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Marés</title>
+<meta name="claude:search" content="Marés, a minimalist tide web app. Shows the tide right now, rising or falling, the next high or low, and today's curve for the visitor's current location or for a coastal city they type. Swipe left for tomorrow and right for today, or hold and drag along the curve to read any time. One full screen with turquoise water. Also known as a tide clock, tide table or tábua de marés.">
+<meta name="description" content="The tide right now and for the rest of the day, wherever you are.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fffdf6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#06272b" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<div class="place">
+<input id="city" type="text" role="combobox" aria-label="City" aria-expanded="false" aria-controls="list" aria-autocomplete="list" placeholder="Type a city" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search">
+<button id="locate" type="button" aria-label="Use my current location"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>
+<ul id="list" role="listbox" aria-label="Cities" hidden></ul>
+</div>
+<div class="day"><p id="when"></p><button id="other" type="button" hidden></button></div>
+<h1 id="height"></h1>
+<p id="state" role="status"></p>
+<p id="next"></p>
+</main>
+<svg id="chart" role="slider" tabindex="0" aria-label="Time of day. Use the arrow keys to read the tide at another time." aria-valuemin="0" aria-valuemax="1439"></svg>
+<footer><span id="station">Not for navigation.</span> <a href="sources.html">Sources</a></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
