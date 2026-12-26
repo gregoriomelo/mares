@@ -162,6 +162,7 @@ svg.addEventListener('keydown', e => {
 
 // City field
 let found = [], active = 0;
+let tapping = 0; // timer that runs while a finger is on the list
 const cities = () => files.parsed ??= load('data/cities.txt', 'text').then(parseCities).catch(e => { delete files.parsed; throw e; });
 function closeList() { list.hidden = true; found = []; input.setAttribute('aria-expanded', 'false'); input.removeAttribute('aria-activedescendant'); }
 function mark(i) {
@@ -185,23 +186,27 @@ async function search() {
   }));
   found = hits; list.hidden = false; input.setAttribute('aria-expanded', 'true'); mark(0);
 }
-function choose(i) {
-  const c = found[i];
+function choose(c) {
   if (!c) return;
   const label = c.state ? `${c.name}, ${c.state}` : c.name;
   store.set({ label, lat: c.lat, lon: c.lon });
-  closeList(); show(label, c.lat, c.lon, false); input.blur();
+  closeList(); input.blur(); input.value = label; show(label, c.lat, c.lon, false);
 }
 input.addEventListener('focus', () => { input.select(); cities().catch(() => {}); });
 input.addEventListener('input', search);
-input.addEventListener('blur', () => { closeList(); if (place) input.value = place.label; });
+const leave = () => { closeList(); if (place) input.value = place.label; };
+input.addEventListener('blur', () => { if (!tapping) leave(); });
 input.addEventListener('keydown', e => {
-  if (e.key === 'Enter') { e.preventDefault(); choose(active); }
+  if (e.key === 'Enter') { e.preventDefault(); choose(found[active]); }
   else if (e.key === 'Escape') input.blur();
   else if (found.length && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) { e.preventDefault(); mark((active + (e.key === 'ArrowDown' ? 1 : found.length - 1)) % found.length); }
 });
-list.addEventListener('pointerdown', e => e.preventDefault()); // keeps focus in the field until the click lands
-list.addEventListener('click', e => choose([...list.children].indexOf(e.target.closest('li'))));
+// Safari on iPhone takes focus from the field before the click arrives, so the list stays open until the tap is over.
+list.addEventListener('pointerdown', () => { clearTimeout(tapping); tapping = setTimeout(endTap, 1500); });
+list.addEventListener('mousedown', e => e.preventDefault());
+list.addEventListener('pointercancel', () => endTap());
+list.addEventListener('click', e => { const c = found[[...list.children].indexOf(e.target.closest('li'))]; endTap(); choose(c); });
+function endTap() { clearTimeout(tapping); tapping = 0; if (document.activeElement !== input) leave(); }
 $('locate').addEventListener('click', locate);
 
 const ro = new ResizeObserver(draw); ro.observe(svg);
